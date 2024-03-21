@@ -463,7 +463,7 @@ function debounce(callback, delay = 100) {
       this.animation = null;
       this.isClosing = false;
       this.isExpanding = false;
-      this.animationDuration = 400; // milliseconds equal to --transition-duration-longer in /styles/style.css
+      this.animationDuration = 400; // milliseconds equal to --transition-duration-longer in /styles/main.css
       this.prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
       this.summary.addEventListener("click", (event) => this.onClick(event));
@@ -707,7 +707,7 @@ function debounce(callback, delay = 100) {
         // color 400 primary, analogous, analogous, triadic, triadic, complementary
         shapes: ["circle", "circle", "square"],
         scalar: 0.9,
-        zIndex: 99, // equal to z-index of #banner-confetti in /styles/style.css
+        zIndex: 99, // equal to z-index of #banner-confetti in /styles/main.css
         disableForReducedMotion: true,
       };
 
