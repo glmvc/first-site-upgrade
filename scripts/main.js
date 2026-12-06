@@ -1,13 +1,14 @@
 /*========================================================*\
 |* @main.js
 |*  $author: glmvc
-|*  $license: mit
-|*  $code-style-guide: /CONTRIBUTING.md
+|*  $license: MIT
+|*  $code style guide: /CONTRIBUTING.md
 |*
-|* @table-of-contents
+|* @table of contents
 |*  || utility
 |*    || jQuery check
 |*    || debounce
+|*    || throttle
 |*    || resize animation stopper
 |*    || preload class
 |*    || element heights
@@ -39,10 +40,11 @@
 |*      || confetti
 |*
 |* @libraries
-|*  $jquery v3.6.4
-|*  $imagemapresizer v1.0.10
-|*  $prismjs v1.29.0
-|*  $marked v5.1.0
+|*  $jquery-3.6.4.min.js v3.6.4
+|*  $imagemapresizer.min.js v1.0.10
+|*  $prism.min.js v1.29.0
+|*  $marked.min.js v5.1.0
+|*  $js-confetti.min.js v1.9.2
 |*
 |* @breakpoints
 |*  $min-width: 62em (992px) - large (desktops)
@@ -59,20 +61,91 @@
 || jQuery check */
 
 if (typeof jQuery === "undefined") {
-  console.error("jQuery library not found");
+  console.error("jQuery JavaScript library not found.");
 }
 
 /*========================================================*\
 || debounce */
 
-function debounce(callback, delay = 100) {
-  let timeout;
-  return (...args) => {
-    window.clearTimeout(timeout);
-    timeout = setTimeout(() => {
-      callback.apply(null, args);
-    }, delay);
+/* @underscorejs.org/docs/modules/debounce.html */
+
+function debounce(func, wait, immediate) {
+  var timeout, previous, args, result, context;
+
+  var later = function () {
+    var passed = Date.now() - previous;
+    if (wait > passed) {
+      timeout = setTimeout(later, wait - passed);
+    } else {
+      timeout = null;
+      if (!immediate) result = func.apply(context, args);
+      if (!timeout) args = context = null;
+    }
   };
+
+  var debounced = function (..._args) {
+    context = this;
+    args = _args;
+    previous = Date.now();
+    if (!timeout) {
+      timeout = setTimeout(later, wait);
+      if (immediate) result = func.apply(context, args);
+    }
+    return result;
+  };
+
+  debounced.cancel = function () {
+    clearTimeout(timeout);
+    timeout = args = context = null;
+  };
+
+  return debounced;
+}
+
+/*========================================================*\
+|| throttle */
+
+/* @underscorejs.org/docs/modules/throttle.html */
+
+function throttle(func, wait, options) {
+  var timeout, context, args, result;
+  var previous = 0;
+  if (!options) options = {};
+
+  var later = function () {
+    previous = options.leading === false ? 0 : Date.now();
+    timeout = null;
+    result = func.apply(context, args);
+    if (!timeout) context = args = null;
+  };
+
+  var throttled = function () {
+    var _now = Date.now();
+    if (!previous && options.leading === false) previous = _now;
+    var remaining = wait - (_now - previous);
+    context = this;
+    args = arguments;
+    if (remaining <= 0 || remaining > wait) {
+      if (timeout) {
+        clearTimeout(timeout);
+        timeout = null;
+      }
+      previous = _now;
+      result = func.apply(context, args);
+      if (!timeout) context = args = null;
+    } else if (!timeout && options.trailing !== false) {
+      timeout = setTimeout(later, remaining);
+    }
+    return result;
+  };
+
+  throttled.cancel = function () {
+    clearTimeout(timeout);
+    previous = 0;
+    timeout = context = args = null;
+  };
+
+  return throttled;
 }
 
 (function ($) {
@@ -82,27 +155,15 @@ function debounce(callback, delay = 100) {
   $(document).ready(function () {
     const addAnimationStopperClass = debounce(() => {
       $("body").addClass("js-resize-animation-stopper");
-    });
+    }, 100, true);
 
     const removeAnimationStopperClass = debounce(() => {
       $("body").removeClass("js-resize-animation-stopper");
-    });
-
-    let resizeTimer;
-    let isResizing = false;
+    }, 100);
 
     $(window).on("resize", function () {
-      if (!isResizing) {
-        addAnimationStopperClass();
-        isResizing = true;
-      }
-
-      window.clearTimeout(resizeTimer);
-
-      resizeTimer = setTimeout(() => {
-        removeAnimationStopperClass();
-        isResizing = false;
-      }, 100);
+      addAnimationStopperClass();
+      removeAnimationStopperClass();
     });
   });
 
@@ -136,7 +197,7 @@ function debounce(callback, delay = 100) {
   /*========================================================*\
   || breakpoints */
 
-  const breakpointSmall = window.matchMedia("(max-width: 47.99em)");
+  const breakpointSmall = "(max-width: 47.99em)";
 
   $(document).ready(function () {
     /*========================================================*\
@@ -205,7 +266,7 @@ function debounce(callback, delay = 100) {
       } else {
         $("map").remove();
         $(".section-greeting img").removeAttr("usemap");
-        console.warn("Image Map Resizer library not found");
+        console.warn("Image Map Resizer JavaScript library not found.");
       }
     }
 
@@ -282,7 +343,7 @@ function debounce(callback, delay = 100) {
         .addClass("language-")
         .attr("data-src-status", "failed")
         .html('<code class="language-">✖ Error: Prism syntax highlighter not found</code>');
-      console.error("Prism library not found");
+      console.error("Prism JavaScript library not found.");
     }
 
     /*========================================================*\
@@ -334,7 +395,7 @@ function debounce(callback, delay = 100) {
             if (typeof Prism !== "undefined") {
               highlightCode();
             } else {
-              console.warn("Prism library not found");
+              console.warn("Prism JavaScript library not found.");
             }
           } catch (error) {
             changelogContent
@@ -353,7 +414,7 @@ function debounce(callback, delay = 100) {
             '<pre class="language-" data-src-status="failed"><code class="language-">✖ Error: Marked markdown compiler not found</code></pre>'
           )
           .addClass("js-changelog-error");
-        console.error("Marked compiler not found");
+        console.error("Marked JavaScript compiler not found.");
       }
     }
 
@@ -384,23 +445,34 @@ function debounce(callback, delay = 100) {
   /*========================================================*\
   || aside position (responsive) */
 
-  const asidePosition = debounce(() => {
+  function asidePosition() {
     const aside = $("main > aside");
-    let windowHeight = window.innerHeight; // note (mobile) browsers with dynamic (address) bars
+    let windowHeight = window.innerHeight; // use `window.innerHeight` for (mobile) browsers with dynamic (address) bars
     let documentHeight = $(document).height();
     let scrollTop = $(window).scrollTop();
-    let buffer = parseFloat($(".page-wrapper > footer").css("padding-bottom"));
-    if (breakpointSmall.matches) {
+    let buffer = parseFloat($(".page-wrapper").css("padding-bottom"));
+    if (window.matchMedia(breakpointSmall).matches) {
       if (scrollTop + windowHeight >= documentHeight - buffer) {
         aside.addClass("js-bottom-reached");
       } else {
         aside.removeClass("js-bottom-reached");
       }
     }
+  }
+
+  const asidePositionOnScroll = throttle(asidePosition, 100);
+  const asidePositionOnResize = debounce(asidePosition, 100);
+
+  $(window).on("load", function () {
+    asidePosition();
   });
 
-  $(window).on("load scroll resize", function () {
-    asidePosition();
+  $(window).on("scroll", function () {
+    asidePositionOnScroll();
+  });
+
+  $(window).on("resize", function () {
+    asidePositionOnResize();
   });
 
   /*========================================================*\
@@ -423,7 +495,7 @@ function debounce(callback, delay = 100) {
         }
       }
     });
-  });
+  }, 100);
 
   $(window).on("load resize", function () {
     responsiveTable();
@@ -463,7 +535,7 @@ function debounce(callback, delay = 100) {
       this.animation = null;
       this.isClosing = false;
       this.isExpanding = false;
-      this.animationDuration = 400; // milliseconds equal to --transition-duration-longer in /styles/style.css
+      this.animationDuration = 400; // milliseconds equal to `--transition-duration-longer` in `/styles/main.css`
       this.prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
       this.summary.addEventListener("click", (event) => this.onClick(event));
@@ -580,12 +652,11 @@ function debounce(callback, delay = 100) {
     /*========================================================*\
     || dates */
 
-    const dateOfBirth = new Date($("#birthday").attr("datetime"));
-    const monthOfBirth = String(dateOfBirth.getMonth() + 1).padStart(2, "0"); // + 1 because january is 0
-    const dayOfBirth = String(dateOfBirth.getDate()).padStart(2, "0");
-    const yearOfBirth = dateOfBirth.getFullYear(dateOfBirth);
+    const dateOfBirth = new Date($("#birthday").attr("datetime")); // a date-only string is parsed as utc
+    const monthOfBirth = String(dateOfBirth.getUTCMonth() + 1).padStart(2, "0"); // + 1 because january is 0
+    const dayOfBirth = String(dateOfBirth.getUTCDate()).padStart(2, "0");
+    const yearOfBirth = dateOfBirth.getUTCFullYear();
     const birthDate = `${monthOfBirth}-${dayOfBirth}`;
-    // const birthDate = "02-24"; /* testing */
 
     const today = new Date();
     const currentMonth = String(today.getMonth() + 1).padStart(2, "0"); // + 1 because january is 0
@@ -707,7 +778,7 @@ function debounce(callback, delay = 100) {
         // color 400 primary, analogous, analogous, triadic, triadic, complementary
         shapes: ["circle", "circle", "square"],
         scalar: 0.9,
-        zIndex: 99, // equal to z-index of #banner-confetti in /styles/style.css
+        zIndex: 99, // equal to `z-index` of `#banner-confetti` in `/styles/main.css`
         disableForReducedMotion: true,
       };
 
@@ -811,7 +882,7 @@ function debounce(callback, delay = 100) {
         .fail(function (jqxhr, settings, exception) {
           confettiCanvas.hide();
           celebrateButton.hide();
-          console.error(`Error requesting Canvas Confetti library: ${exception}`);
+          console.error(`Error requesting Canvas Confetti JavaScript library: ${exception}.`);
         });
     } else {
       localStorage.removeItem("visited");

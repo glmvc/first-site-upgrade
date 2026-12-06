@@ -4,7 +4,7 @@
 
 - the principles of **[open source](https://opensource.org/ "open source initiative website")** and code licensing
     - [open source etiquette](https://developer.mozilla.org/en-US/docs/MDN/Community/Open_source_etiquette "open source etiquette article on mdn")
-- version control: **[git](https://git-scm.com/ "git website")** and **[github](https://github.com/ "github website")**
+- version control system: **[git](https://git-scm.com/ "git website")** along with **[github](https://github.com/ "github website")**
     - [get started with github](https://docs.github.com/en/get-started "get started with github documentation")
     - [github git guides](https://github.com/git-guides "github git guide article")
     - [git cheat sheet](https://training.github.com/ "github training git cheat sheets")
@@ -15,16 +15,35 @@
 
 ## 🎩 style guide
 
+> the **main goal** is *always* to make the project *look* and *feel* like it was created and maintained by a **single person**
+
 a **style guide** for files and code has *not yet* been defined
 
-however, the following resources provide a **basis**
+however, the following **resources** *provide* a **basis**
 
 - [html/css style guide](https://google.github.io/styleguide/htmlcssguide.html "html/css style guide by google")
 - [html/css code guide](https://codeguide.co/ "code guide for html and css by mdo")
 - [css guidelines](https://cssguidelin.es/ "css guidelines by harry roberts")
-- [cube css](https://cube.fyi/ "cube css methodology")
+- [idiomatic css](https://github.com/necolas/idiomatic-css "idiomatic css style guide by nicolas gallagher")
+- [cube css](https://cube.fyi/ "cube css methodology by andy bell")
 
-> the **main goal** is *always* to make the project *look* and *feel* like it was created and maintained by a **single person**
+### ✏️ writing
+
+a *detailed* **writing guide** for text content has *not yet* been defined
+
+however, the following **information** and **rules** are *defined* and *apply*
+
+- the **language** and **writing** of the project is **american english**
+- the **rules** and **styles** of the project language *must* also be *respected* and *applied* (e.g., grammar, vocabulary, wording, spelling, punctuation, formatting, differences from other forms of english like british english, etc.)
+- *ensure* **strong link text** for hyperlinks *instead* of inaccessible, weak phrases like "click here"
+- *mark* and *format* words and phrases with appropriate **emphasis** and **importance**
+- the **[changelog (`CHANGELOG.md`)](CHANGELOG.md "first-site-upgrade changelog markdown file on github")** has its **own defined writing rules** to *ensure* streamlined information and reading flow:
+    - the sentence structure and format *must follow* the **"w-a-d"** rule:
+        - **w - what**: the specific item or information affected (mark and format as "strong importance")
+        - **a - action**: the verb (simple past tense) indicating what was done with the "what" (mark and format as "stress emphasis")
+        - **d - details**: additional context or specifics related to the "action" (mark and format appropriately)
+        - Example: "**Document language** *set* to **English (US region)**"
+    - this consistency maintains a clear, uniform style and ensures that readers can quickly locate and understand the changes made
 
 ## 🏗️ setting up git and github
 
@@ -81,9 +100,9 @@ the following steps use **git on the command-line**, but if you're already famil
 4. **open the project folder** (clone directory) in your code editor (*vs code for this project*)
 
 5. vs code will prompt you to **install the recommended extensions** for the project (if not, search for `@recommended` in the extensions marketplace and install them manually); these extensions are mandatory for changes in this project
-    - **editorconfig** support to override user/workspace settings with settings found in .editorconfig files
-    - **prettier** code formatter to format files consistently
-    - **live-server** hosts a local server in the workspace to preview web pages with features that depend on specific server technology, such as fetching data from files
+    - **[editorconfig](https://editorconfig.org/ "editorconfig website")** support to override user/workspace settings with settings found in .editorconfig files
+    - **[prettier](https://prettier.io/ "prettier website")** code formatter to format files consistently
+    - **[live preview](https://github.com/microsoft/vscode-livepreview "live preview github repository")** hosts a local server in the workspace to preview web pages with features that depend on specific server technology, such as fetching data from files
 
 ## 👷‍♀️ working on the project
 
@@ -185,6 +204,7 @@ the following steps use **git on the command-line**, but if you're already famil
     - [pagespeed insights](https://pagespeed.web.dev/ "pagespeed insights tool")
     - [lighthouse](https://developer.chrome.com/docs/lighthouse/overview/ "google chrome lighthouse overview article")
     - [web accessibility](https://wave.webaim.org/ "wave web accessibility evaluation tool")
+    - [color contrast checker](https://webaim.org/resources/contrastchecker/ "webaim contrast checker")
     - [favicon](https://realfavicongenerator.net/favicon_checker "realfavicongenerator favicon checker")
     - [facebook open graph](https://developers.facebook.com/tools/debug/ "facebook sharing debugger")
     - [twitter card](https://cards-dev.twitter.com/validator "twitter card validator")

@@ -6,20 +6,21 @@
     <!--========================================================
     |* @code.html
     |*  $author: glmvc
-    |*  $license: mit
-    |*  $code-style-guide: /CONTRIBUTING.md
+    |*  $license: MIT
+    |*  $code style guide: /CONTRIBUTING.md
     |*
     |* @css
+    |*  $internal stylesheet
     |*  $fonts.css
     |*  $normalize.css v8.0.1
-    |*  $prismjs v1.29.0
-    |*  $prismjs vs code dark+ theme
-    |*  $style.css
+    |*  $prism.min.css v1.29.0
+    |*  $prism-theme.min.css v1.29.0 vs code dark+ theme
+    |*  $main.css
     |*  $noscript.css
     |*
     |* @scripts
-    |*  $jquery v3.6.4
-    |*  $prismjs v1.29.0
+    |*  $jquery-3.6.4.min.js v3.6.4
+    |*  $prism.min.js v1.29.0
     |*  $main.js
     |========================================================-->
     <!-- @title -->
@@ -65,6 +66,14 @@
     <meta property="og:audio" content="https://glmvc.github.io/first-site-upgrade/audios/cyberpunk.mp3" />
     <meta property="og:audio:type" content="audio/mpeg" />
     <meta property="og:audio:alt" content="A cyberpunk soundtrack" />
+    <!-- @linking -->
+    <link rel="icon" href="favicons/code-favicon-32x32.png" sizes="32x32" type="image/png" />
+    <link rel="icon" href="favicons/code-favicon-16x16.png" sizes="16x16" type="image/png" />
+    <link rel="icon" href="favicons/code-favicon.ico" sizes="any" />
+    <link rel="icon" href="favicons/code-favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="favicons/code-apple-touch-icon.png" sizes="180x180" />
+    <link rel="mask-icon" href="favicons/code-safari-pinned-tab.svg" color="#0fb55e" />
+    <link rel="manifest" href="favicons/code-site.webmanifest" />
     <!-- @css -->
     <!-- internal stylesheet (for demo purposes only) -->
     <style>
@@ -77,20 +86,12 @@
     <link rel="stylesheet" href="styles/normalize.css" />
     <link rel="stylesheet" href="styles/prism.min.css" />
     <link rel="stylesheet" href="styles/prism-theme.min.css" />
-    <link rel="stylesheet" href="styles/style.css" />
-    <!-- @linking -->
-    <link rel="icon" href="favicons/code-favicon-32x32.png" sizes="32x32" type="image/png" />
-    <link rel="icon" href="favicons/code-favicon-16x16.png" sizes="16x16" type="image/png" />
-    <link rel="icon" href="favicons/code-favicon.ico" sizes="any" />
-    <link rel="icon" href="favicons/code-favicon.svg" type="image/svg+xml" />
-    <link rel="apple-touch-icon" href="favicons/code-apple-touch-icon.png" sizes="180x180" />
-    <link rel="mask-icon" href="favicons/code-safari-pinned-tab.svg" color="#0fb55e" />
-    <link rel="manifest" href="favicons/code-site.webmanifest" />
+    <link rel="stylesheet" href="styles/main.css" />
+    <noscript><link rel="stylesheet" href="styles/noscript.css" /></noscript>
     <!-- @scripts -->
     <script src="scripts/jquery-3.6.4.min.js" defer></script>
     <script src="scripts/prism.min.js" defer></script>
     <script src="scripts/main.js" defer></script>
-    <noscript><link rel="stylesheet" href="styles/noscript.css" /></noscript>
   </head>
   <body class="js-preload" data-page="code">
     <!--=====================================================-->
@@ -98,7 +99,7 @@
     <!--=====================================================-->
     <div class="page-wrapper centered">
       <!--=====================================================-->
-      <!-- || skip links (a11y) -->
+      <!-- || skip links (accessibility) -->
       <div class="skip-links box-shadow">
         Skip to <a class="skip-link" href="#content-main">main content</a> or
         <a class="skip-link" href="#footer-main">main footer</a>.
@@ -267,7 +268,7 @@
         <section class="section-greeting" aria-label="Personalized welcome message">
           <h1><span class="heading-main">hello world!</span></h1>
           <!-- inline styling (for demo purposes only) -->
-          <h2 style="color: whitesmoke; color: var(--on-surface-color-main)">
+          <h2 style="color: whitesmoke; color: var(--color-surface-on-main)">
             Nice to meet you, <bdi class="hyphenation" data-name></bdi>
           </h2>
         </section>
@@ -295,7 +296,7 @@
             is also <em>not</em> listed, but can be found in its repository.
           </p>
           <p>
-            Always check the
+            <em>Always</em> check the
             <a
               href="https://github.com/glmvc/first-site-upgrade/blob/main/LICENSE.md"
               title="first-site-upgrade repository license"
@@ -303,20 +304,20 @@
               rel="license external noopener noreferrer"
               >license of the project</a
             >
-            before copying any code. To copy, you can either:
+            <em>before</em> copying any code. To <strong>copy</strong> and use code, you can:
           </p>
           <ul>
             <li>
-              <em>simply</em> copy the entire code of the desired block to your clipboard using the
-              <strong>"Copy" button</strong> in the upper right corner of each code block,
+              <em>Simply</em> copy the entire code of the desired block to your clipboard using the
+              <strong>"Copy" button</strong> in the upper right corner of each code block.
             </li>
             <li>
-              or you can <em>manually</em> select the desired lines/parts/words with your input device (usually a mouse)
+              Alternatively, you can <em>manually</em> select the desired lines, parts, or words with your input device
               and press <kbd><kbd>&#8984; (Command/Cmd)</kbd> + <kbd>C</kbd></kbd> on Mac or
               <kbd><kbd>Ctrl (Control)</kbd> + <kbd>C</kbd></kbd> on Windows/Linux.
             </li>
             <li>
-              To paste what you copied to the desired location, press
+              To <strong>paste</strong> what you copied to the desired location, press
               <kbd><kbd>&#8984; (Command/Cmd)</kbd> + <kbd>V</kbd></kbd> on Mac or
               <kbd><kbd>Ctrl (Control)</kbd> + <kbd>V</kbd></kbd> on Windows/Linux.
             </li>
@@ -373,15 +374,15 @@
         <!-- || css code -->
         <section aria-label="CSS Source Code">
           <h4><span class="emoji">&#123;&#125;</span> CSS Code</h4>
-          <!-- || style.css -->
+          <!-- || main.css -->
           <details>
-            <summary><h5>style.css</h5></summary>
+            <summary><h5>main.css</h5></summary>
             <div class="details-inner">
               <noscript class="drop-shadow">
                 Please <b class="user-instruction">enable JavaScript</b> in your (system/browser) settings to load and
                 display the source code.
               </noscript>
-              <pre data-src="styles/style.css"></pre>
+              <pre data-src="styles/main.css"></pre>
             </div>
           </details>
           <!-- || fonts.css -->
@@ -421,9 +422,9 @@
               <pre data-src="scripts/main.js"></pre>
               <p>
                 Note that the "first site visit check", which sets the <var>firstSiteVisit</var>
-                <strong>variable</strong> (let) to either true or false, is currently located within the birthday banner
-                functionality. If this check is needed for more functionalities/features in the future, it
-                <em>should</em> be moved to the "utility" section of the file.
+                <strong>variable</strong> (let) to either <code>true</code> or <code>false</code>, is currently located
+                within the birthday banner functionality. If this check is needed for more functionalities/features in
+                the future, it <em>should</em> be moved to the "utility" section of the file.
               </p>
             </div>
           </details>
@@ -432,11 +433,11 @@
         <section aria-label="Terminal Source Code">
           <h4><span class="emoji">&#36;</span> Terminal</h4>
           <pre
-            class="command-line no-line-numbers"
+            class="language-shell command-line no-line-numbers"
             data-user="user"
             data-host="local-machine"
             data-output="2-5, 7-9, 11"
-          ><code class="language-shell"><samp><kbd>ping glmvc.github.io</kbd>
+          ><code><samp><kbd>ping glmvc.github.io</kbd>
 PING glmvc.github.io (185.199.108.153): 56 data bytes
 64 bytes from 185.199.108.153: icmp_seq=0 ttl=59 time=29.566 ms
 64 bytes from 185.199.108.153: icmp_seq=1 ttl=59 time=20.409 ms
@@ -447,10 +448,12 @@ PING glmvc.github.io (185.199.108.153): 56 data bytes
 </samp>
 <samp><kbd>whois 185.199.108.153</kbd>
 ...</samp></code></pre>
-          <small
-            >Quick Tip: To cancel pinging, press <kbd><kbd>Control/Ctrl</kbd> + <kbd>C</kbd></kbd
-            >, and the process will stop.</small
-          >
+          <p>
+            <small
+              >Quick Tip: To cancel pinging, press <kbd><kbd>Control/Ctrl</kbd> + <kbd>C</kbd></kbd
+              >, and the process will stop.</small
+            >
+          </p>
         </section>
       </main>
       <!--=====================================================-->
@@ -512,7 +515,7 @@ PING glmvc.github.io (185.199.108.153): 56 data bytes
             name="contact-map"
             class="box-shadow"
             width="400"
-            height="300"
+            height="225"
             src="https://www.openstreetmap.org/export/embed.html?bbox=-116.8620014190674%2C37.62317153081475%2C-116.83492183685304%2C37.63501637743219&amp;layer=mapnik"
             title="Secret location on OpenStreetMap"
             loading="lazy"
@@ -535,11 +538,11 @@ PING glmvc.github.io (185.199.108.153): 56 data bytes
               <data value="caffeine">C<sub>8</sub>H<sub>10</sub>N<sub>4</sub>O<sub>2</sub></data
               >.
             </p>
-            <p>The two words "<bdo dir="rtl">Hello World</bdo>" are "Hello World" spelled backward.</p>
+            <p>The two words <bdo dir="rtl">"Hello World"</bdo> are "Hello World" spelled backward.</p>
             <p>In this paragraph, <del>helo wrodl</del> <ins>Hello World</ins> is corrected.</p>
             <p>Here, "<u class="incorrect-spelling">helo wrodl</u>" is spelled incorrectly.</p>
             <p>
-              http://a<wbr />.super<wbr />.secret<wbr />.example<wbr />.info/located<wbr />/very<wbr />/deep<wbr />/within<wbr />/an<wbr />/extremely<wbr />/nested<wbr />/folder<wbr />/structure
+              https://glmvc<wbr />.github<wbr />.io/first-site-upgrade<wbr />/a<wbr />/secret<wbr />/located<wbr />/within<wbr />/an<wbr />/extremely<wbr />/nested<wbr />/folder<wbr />/structure/
             </p>
             <p>
               <small

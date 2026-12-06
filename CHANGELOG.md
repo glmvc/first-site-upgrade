@@ -11,25 +11,28 @@ Best of all, there's *plenty more* to come! Take a look at the **"Future Feature
 ## <span class="emoji">🚀</span> Future Features
 
 - [ ] **Scroll-to-Top button <span class="emoji">🔝</span>**
+- [ ] **Scroll Indicator <span class="emoji">🔛</span>**
 - [ ] **Dark and Light Mode switcher <span class="emoji">🔦</span>**
-- [ ] **Web form site <span class="emoji">🖋️</span>**
 - [ ] **Automatic "Last upgraded" date and time** <span class="emoji">⏱️</span>
+- [ ] **Web form site <span class="emoji">📇</span>**
+
+*Nothing else is planned at the moment.*
 
 ---
 
 ## <span class="emoji">⚙️</span> General
 
-- [x] Use of **best practices** and *useful* **tools**, **libraries**, and **inspirations** - see the **[project's resources](https://github.com/glmvc/first-site-upgrade/blob/main/README.md#-resources "first-site-upgrade resources") <span class="emoji">📔</span>**
-- [x] *Specially designed* and *consistent* **naming** and **structure** of folders, files, and code itself, i.e., for the entire project - see the **[project's style guide](https://github.com/glmvc/first-site-upgrade/blob/main/CONTRIBUTING.md#-style-guide "first-site-upgrade style guide") <span class="emoji">🎩</span>**
-- [x] *Improved* **code information** and **structure** through *specially designed*, *consistent*, and *easily searchable* **comments <span class="emoji">📝</span>**
-- [x] *Adapted* and *consistent* **code style** and **formatting** *handled* by **[Visual Studio Code settings](https://code.visualstudio.com/ "Visual Studio Code website") (`/.vscode/settings.json`)**, **[EditorConfig](https://editorconfig.org/ "EditorConfig website") (`/.editorconfig`)** and **[Prettier](https://prettier.io/ "Prettier website") (`/.prettierrc.yaml` and `/.prettierignore`) <span class="emoji">🪄</span>**
+- [x] **Best practices** and *useful* **tools**, **libraries**, and **inspirations** *used* - see the **[project's resources](https://github.com/glmvc/first-site-upgrade/blob/main/README.md#-resources "first-site-upgrade resources") <span class="emoji">📔</span>**
+- [x] **Specially designed** and **consistent naming** and **structure** of folders, files, and code itself for the entire project *implemented* - see the **[project's style guide](https://github.com/glmvc/first-site-upgrade/blob/main/CONTRIBUTING.md#-style-guide "first-site-upgrade style guide") <span class="emoji">🎩</span>**
+- [x] **Code information** and **structure** *improved* through *specially designed*, *consistent*, and *easily searchable* **comments <span class="emoji">📝</span>**
+- [x] **Consistent code style** and **formatting** *adapted* and *handled* by **[Visual Studio Code settings](https://code.visualstudio.com/ "Visual Studio Code website") (`/.vscode/settings.json`)**, **[EditorConfig](https://editorconfig.org/ "EditorConfig website") (`/.editorconfig`)** and **[Prettier](https://prettier.io/ "Prettier website") (`/.prettierrc.yaml` and `/.prettierignore`) <span class="emoji">🪄</span>**
     - [x] **Default charset** *defined* as **`utf-8`**
     - [x] **Space indentation** *changed* from four to **two spaces**
     - [x] **Maximum line length** *set* to a modern standard of **120 characters**
     - [x] **Line endings** *normalized* and *specified* to unix-style **`lf`** (line feed)
     - [x] A **newline** *added* to the **end of each file**
     - [x] **Trailing whitespace** *trimmed*
-- [x] *Recommended* **[Visual Studio Code extensions](https://code.visualstudio.com/docs/editor/extension-marketplace#_recommended-extensions "Visual Studio Code documentation article about the Extension Marketplace")** for working on the project - see **`/.vscode/extensions.json` <span class="emoji">📣</span>**
+- [x] **[Visual Studio Code extensions](https://code.visualstudio.com/docs/editor/extension-marketplace#_recommended-extensions "Visual Studio Code documentation article about the Extension Marketplace")** *recommended* for working on the project - see **`/.vscode/extensions.json` <span class="emoji">📣</span>**
 
 ---
 
@@ -46,13 +49,13 @@ Best of all, there's *plenty more* to come! Take a look at the **"Future Feature
 
 ### &lt;!DOCTYPE html&gt;
 
-- [x] Document **language** *set* to **[English (US region)](https://r12a.github.io/app-subtags/?check=en-US "Language subtag lookup app")**:
+- [x] **Document language** *set* to **[English (US region)](https://r12a.github.io/app-subtags/?check=en-US "Language subtag lookup app")**:
 
     ```html
     <html lang="en-US">
     ```
 
-- [x] Document **text directionality** *set* to **left-to-right**:
+- [x] **Document text directionality** *set* to **left-to-right**:
 
     ```html
     <html dir="ltr">
@@ -60,21 +63,21 @@ Best of all, there's *plenty more* to come! Take a look at the **"Future Feature
 
 ### &lt;head&gt;
 
-- [x] Document **charset** (character encoding) *ensured to be located* within the **first 1024 bytes of the document**:
+- [x] **Document charset** (character encoding) *ensured to be located* within the **first 1024 bytes of the document**:
 
     ```html
     <meta charset="utf-8" />
     <!-- locate charset within the first 1024 document bytes -->
     ```
 
-- [x] Document **title** *changed* to **"My Upgraded First Site"**:
+- [x] **Document title** *changed* to **"My Upgraded First Site"**:
 
     ```html
     <!-- @title -->
     <title>My Upgraded First Site</title>
     ```
 
-- [x] Additional **website metadata** (description, keywords, author, viewport, theme color, [Windows Tiles](https://learn.microsoft.com/en-us/previous-versions/windows/internet-explorer/ie-developer/platform-apis/hh772707(v=vs.85) "Microsoft Pinned Sites documentation"), [Twitter Card](https://developer.twitter.com/en/docs/twitter-for-websites/cards/overview/abouts-cards "About Twitter Cards"), and [Open Graph](https://ogp.me/ "The Open Graph protocol")) *added*:
+- [x] Additional **document metadata** (description, keywords, author, viewport, theme color, [Windows Tiles](https://learn.microsoft.com/en-us/previous-versions/windows/internet-explorer/ie-developer/platform-apis/hh772707(v=vs.85) "Microsoft Pinned Sites documentation"), [Twitter Card](https://developer.twitter.com/en/docs/twitter-for-websites/cards/overview/abouts-cards "About Twitter Cards"), and [Open Graph](https://ogp.me/ "The Open Graph protocol")) *added*:
 
     ```html
     <!-- @metadata -->
@@ -114,6 +117,19 @@ Best of all, there's *plenty more* to come! Take a look at the **"Future Feature
     <meta property="og:audio:alt" content="A cyberpunk soundtrack" />
     ```
 
+- [x] **Links** for the **favicons** (generated by the [RealFaviconGenerator](https://realfavicongenerator.net/ "RealFaviconGenerator website") for multiple browsers and devices using emojis from [Twemoji](https://twemoji.twitter.com/ "Twemoji website") with the [Twemoji Cheatsheet](https://twemoji-cheatsheet.vercel.app/ "twemoji cheatsheet tool") and masked with the [Maskable.app](https://maskable.app/editor "Maskable.app Editor")) *added*:
+
+    ```html
+    <!-- @linking -->
+    <link rel="icon" href="favicon-32x32.png" sizes="32x32" type="image/png" />
+    <link rel="icon" href="favicon-16x16.png" sizes="16x16" type="image/png" />
+    <link rel="icon" href="favicon.ico" sizes="any" />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="apple-touch-icon.png" sizes="180x180" />
+    <link rel="mask-icon" href="safari-pinned-tab.svg" color="#0fb55e" />
+    <link rel="manifest" href="site.webmanifest" />
+    ```
+
 - [x] **Internal stylesheet** *added* (for demo purposes only):
 
     ```html
@@ -142,35 +158,22 @@ Best of all, there's *plenty more* to come! Take a look at the **"Future Feature
 - [x] **Link** to the **main stylesheet** *ensured* to be **placed last** in terms of "regular" stylesheets:
 
     ```html
-    <link rel="stylesheet" href="styles/style.css" />
-    ```
-
-- [x] **Links** for the **favicons** (generated by the [RealFaviconGenerator](https://realfavicongenerator.net/ "RealFaviconGenerator website") for multiple browsers and devices using emojis from [Twemoji](https://twemoji.twitter.com/ "Twemoji website") with the [Twemoji Cheatsheet](https://twemoji-cheatsheet.vercel.app/ "twemoji cheatsheet tool") and masked with the [Maskable.app](https://maskable.app/editor "Maskable.app Editor")) *added*:
-
-    ```html
-    <!-- @linking -->
-    <link rel="icon" href="favicon-32x32.png" sizes="32x32" type="image/png" />
-    <link rel="icon" href="favicon-16x16.png" sizes="16x16" type="image/png" />
-    <link rel="icon" href="favicon.ico" sizes="any" />
-    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
-    <link rel="apple-touch-icon" href="apple-touch-icon.png" sizes="180x180" />
-    <link rel="mask-icon" href="safari-pinned-tab.svg" color="#0fb55e" />
-    <link rel="manifest" href="site.webmanifest" />
-    ```
-
-- [x] **Scripts** for the **[jQuery](https://jquery.com/ "jQuery website")** and **[Image Map Resizer](https://github.com/davidjbradshaw/image-map-resizer "Image Map Resizer GitHub repository")** libraries *added*, and **script loading strategy** *changed* (within the `<head>` plus `defer` attribute):
-
-    ```html
-    <!-- @scripts -->
-    <script src="scripts/jquery-3.6.4.min.js" defer></script>
-    <script src="scripts/imageMapResizer.min.js" defer></script>
-    <script src="scripts/main.js" defer></script>
+    <link rel="stylesheet" href="styles/main.css" />
     ```
 
 - [x] **Link** to the **noscript stylesheet** *added* within `<noscript>` to *provide* **"visual warnings"** when **scripting is disabled** in the browser:
 
     ```html
     <noscript><link rel="stylesheet" href="styles/noscript.css" /></noscript>
+    ```
+
+- [x] **Scripts** for the **[jQuery](https://jquery.com/ "jQuery website")** and **[Image Map Resizer](https://github.com/davidjbradshaw/image-map-resizer "Image Map Resizer GitHub repository")** libraries *added*, and **script loading strategy** *changed* for the **main script** (within the **`<head>`** plus **`defer` attribute**):
+
+    ```html
+    <!-- @scripts -->
+    <script src="scripts/jquery-3.6.4.min.js" defer></script>
+    <script src="scripts/imagemapresizer.min.js" defer></script>
+    <script src="scripts/main.js" defer></script>
     ```
 
 - [x] **Stylesheets** and **script** for the **[Prism syntax highlighter library](https://prismjs.com/ "Prism website")** and its [VS Code Dark+ theme](https://github.com/PrismJS/prism-themes/blob/master/themes/prism-vsc-dark-plus.css "VS Code Dark+ theme CSS file on GitHub") *added* and *linked* in the **[Source Code](https://glmvc.github.io/first-site-upgrade/code.html "first-site-upgrade Source Code site") (`/code.html`)** and **[Changelog](https://glmvc.github.io/first-site-upgrade/changelog.html "first-site-upgrade Changelog site") (`/changelog.html`)** documents:
@@ -201,7 +204,7 @@ Best of all, there's *plenty more* to come! Take a look at the **"Future Feature
 - [x] **Semantically named `id`** (unique per document) and **`class` attribute values** *added* for **identification of elements**:
 
     ```html
-    <h3 id="web-dev-title" class="hyphenation">Web development</h3>
+    <main id="content-main" class="wrapper">
     ```
 
 - [x] **Generic container** *added* as a direct child of the `<body>` for **layout styling purposes** of the **visual page content**:
@@ -260,6 +263,7 @@ Best of all, there's *plenty more* to come! Take a look at the **"Future Feature
       <article>
         ...
       </article>
+      ...
     </main>
     <!--=====================================================-->
     <!-- || footer -->
@@ -269,6 +273,7 @@ Best of all, there's *plenty more* to come! Take a look at the **"Future Feature
       <address>
         ...
       </address>
+      ...
     </footer>
     ...
     ```
@@ -277,7 +282,7 @@ Best of all, there's *plenty more* to come! Take a look at the **"Future Feature
 
     ```html
     <!--=====================================================-->
-    <!-- || skip links (a11y) -->
+    <!-- || skip links (accessibility) -->
     <div class="skip-links box-shadow">
       Skip to <a class="skip-link" href="#content-main">main content</a> or
       <a class="skip-link" href="#footer-main">main footer</a>.
@@ -407,10 +412,14 @@ Best of all, there's *plenty more* to come! Take a look at the **"Future Feature
     <a href="https://github.com/glmvc" rel="external noopener noreferrer">...</a>
     ```
 
-- [x] **Character references** *used* for **special characters** like **emojis** and **non-breaking spaces**:
+- [x] **Character references** *used* for **special characters** like **emojis**, **non-breaking spaces**, and **soft hyphens**:
 
     ```html
     <a ...>&#128025;&nbsp;GitHub</a>
+    ```
+
+    ```html
+    <h3 ...>Web de&shy;vel&shy;op&shy;ment</h3>
     ```
 
 - [x] **Character entity references** *used* to **escape HTML syntax characters**:
@@ -452,7 +461,7 @@ Best of all, there's *plenty more* to come! Take a look at the **"Future Feature
 
     ```html
     <!-- inline styling (for demo purposes only) -->
-    <h2 style="color: whitesmoke; color: var(--on-surface-color-main)">
+    <h2 style="color: whitesmoke; color: var(--color-surface-on-main)">
       Nice to meet you, <bdi class="hyphenation" data-name></bdi>
     </h2>
     ```
@@ -468,7 +477,7 @@ Best of all, there's *plenty more* to come! Take a look at the **"Future Feature
     </figure>
     ```
 
-- [x] **[Switchable image](https://openclipart.org/detail/190952/hello-world "Open Clipart image source")** *embedded* within its `<section>`, *assigned* **intrinsic dimensions**, *provided* with **multiple resolutions** using **pixel density descriptors**, *supplemented* with **advisory information** about being switchable, *linked* to an **image map** with **hyperlink areas** of specified shape and coordinates, and *made* **focusable**:
+- [x] **[Switchable image](https://openclipart.org/detail/190952/hello-world "Open Clipart image source")** *embedded* within its `<section>`, *assigned* **intrinsic dimensions**, *provided* with **multiple resolutions** using **pixel density descriptors**, *supplemented* with **textual replacement** (alternative content) for the image and **advisory information** about being switchable, *linked* to an **image map** with **hyperlink areas** of specified shape and coordinates, and *made* **focusable**:
 
     ```html
     <figure>
@@ -514,7 +523,7 @@ Best of all, there's *plenty more* to come! Take a look at the **"Future Feature
     </figure>
     ```
 
-- [x] **[Video](https://pixabay.com/videos/hello-world-pc-retro-monitor-28320/ "Pixabay video source")** *embedded* within the `<article>`, *assigned* **intrinsic dimensions**, *supplemented* with a **poster** and **controls**, *played* in a **loop** and **automatically**, *provided* in **multiple formats** (**`WebM`** and **`MPEG-4`**-**`MP4`**) with the corresponding **codecs** (**`AV1`** and **`AVC`**-**`H.264`**), *described* with a **description** using the **`WebVTT` format**, and *enhanced* with a **fallback text** and **hyperlink to the video file**:
+- [x] **[Video](https://pixabay.com/videos/hello-world-pc-retro-monitor-28320/ "Pixabay video source")** *embedded* within the `<article>`, *assigned* **intrinsic dimensions**, *supplemented* with a **poster** and **controls**, *played* in a **loop** (**muted**, **inline**, and **automatically**), *provided* in **multiple formats** (**`WebM`** and **`MPEG-4`**-**`MP4`**) with the corresponding **codecs** (**`AV1`** and **`AVC`**-**`H.264`**), *described* with a **description** using the **`WebVTT` format**, and *enhanced* with a **fallback text** and **hyperlink to the video file**:
 
     ```html
     <figure class="centered">
@@ -582,19 +591,17 @@ Best of all, there's *plenty more* to come! Take a look at the **"Future Feature
     </figure>
     ```
 
-- [x] **Citation** and **quotations** *added* and *linked* accordingly:
+- [x] **Citation** and **quotations** (block, inline, and nested) *added* and *linked* accordingly:
 
     ```html
     <p>
       According to the
-      <cite
-        ><a
-          href="https://en.wikipedia.org/wiki/%22Hello,_World!%22_program"
-          title="'Hello, World!' program - Wikipedia entry"
-          target="_blank"
-          rel="external noopener noreferrer"
-          >Wikipedia article on the "Hello, World!" program</a
-        ></cite
+      <a
+        href="https://en.wikipedia.org/wiki/%22Hello,_World!%22_program"
+        title='"Hello, World!" program - Wikipedia entry'
+        target="_blank"
+        rel="external noopener noreferrer"
+        >Wikipedia article on the <cite>"Hello, World!" program</cite></a
       >.
     </p>
     ```
@@ -607,11 +614,13 @@ Best of all, there's *plenty more* to come! Take a look at the **"Future Feature
 
     ```html
     <p>
+      According to Wikipedia,
       <q cite="https://en.wikipedia.org/wiki/HTML"
         ><abbr title="Hypertext Markup Language"><strong>HTML</strong></abbr> is the standard markup language for
-        documents designed to be displayed in a web browser.</q
+        documents designed to be displayed in a web browser.
+        <q>It is often assisted by technologies such as</q></q
       >
-    ...
+    </p>
     ```
 
 - [x] **Importance** and **emphasis** *added* to certain **words** and **parts of text**:
@@ -677,7 +686,7 @@ Best of all, there's *plenty more* to come! Take a look at the **"Future Feature
     </ul>
     ```
 
-- [x] **Further sources** *added* to the **ordered list**, which is *split* into **two parts** within its `<section>`:
+- [x] **Further sources** *added* to the **ordered list**, which is *split* into **two lists** within its `<section>`:
 
     ```html
     <ol>
@@ -697,7 +706,7 @@ Best of all, there's *plenty more* to come! Take a look at the **"Future Feature
     <abbr title="Hypertext Markup Language">HTML</abbr>
     ```
 
-- [x] **Comprehensive table** *added* within its `<section>` that *contains* **data** about the **planets of our solar system** and *includes* a **caption**, **headers**, **column** and **row groups**, and a **footer note**:
+- [x] **Comprehensive table** *added* within its `<section>` that *contains* **data** about the **planets of our solar system** and *includes* a **caption**, **headers**, **column** and **row groups**, and a **footnote**:
 
     ```html
     <div class="table-wrapper drop-shadow">
@@ -741,16 +750,17 @@ Best of all, there's *plenty more* to come! Take a look at the **"Future Feature
     </div>
     ```
 
-- [x] **User input** from **text entry devices** such as **keyboards** *added* in the **[Source Code](https://glmvc.github.io/first-site-upgrade/code.html "first-site-upgrade Source Code site")** document for **shortcuts** and **terminal commands**:
+- [x] **User input** from **text entry devices** such as **keyboards** *added* in the **[Source Code](https://glmvc.github.io/first-site-upgrade/code.html "first-site-upgrade Source Code site") (`/code.html`)** document for **shortcuts** and **terminal commands**:
 
     ```html
-    <kbd><kbd>&#8984; (Command/Cmd)</kbd> + <kbd>V</kbd></kbd> on Mac or
-    <kbd><kbd>Ctrl (Control)</kbd> + <kbd>V</kbd></kbd> on Windows/Linux.
+    ... <kbd><kbd>&#8984; (Command/Cmd)</kbd> + <kbd>C</kbd></kbd> on Mac or
+    <kbd><kbd>Ctrl (Control)</kbd> + <kbd>C</kbd></kbd> on Windows/Linux.
     ```
 
     ```html
-    <samp><kbd>whois 185.199.108.153</kbd>
-    ...</samp>
+    <samp><kbd>ping glmvc.github.io</kbd>
+    ...
+    </samp>
     ```
 
 - [x] **Sample output** from the **terminal** *added* in the **[Source Code](https://glmvc.github.io/first-site-upgrade/code.html "first-site-upgrade Source Code site") (`/code.html`)** document to *demonstrate* **shell interactions**:
@@ -759,20 +769,32 @@ Best of all, there's *plenty more* to come! Take a look at the **"Future Feature
     <samp>...</samp>
     ```
 
-- [x] **Source code** *implemented* as **code blocks/snippets** in the **[Source Code](https://glmvc.github.io/first-site-upgrade/code.html "first-site-upgrade Source Code site") (`/code.html`)** and **[Changelog](https://glmvc.github.io/first-site-upgrade/changelog.html "first-site-upgrade Changelog site") (`/changelog.html`)** documents by *fetching* and *highlighting* the **source files** and **code** using the **[Prism syntax highlighter library](https://prismjs.com/ "Prism website")**:
+- [x] **Preformatted source code** *implemented* as **code blocks/snippets** in the **[Source Code](https://glmvc.github.io/first-site-upgrade/code.html "first-site-upgrade Source Code site") (`/code.html`)** and **[Changelog](https://glmvc.github.io/first-site-upgrade/changelog.html "first-site-upgrade Changelog site") (`/changelog.html`)** documents by *fetching* and *highlighting* the **source files** and **code** using the **[Prism syntax highlighter library](https://prismjs.com/ "Prism website")**:
 
     ```html
     <pre data-src="index.html"></pre>
     ```
 
     ```html
-    <pre><code class="language-...">...</code></pre>
+    <pre
+      class="language-shell command-line no-line-numbers"
+      data-user="user"
+      data-host="local-machine"
+      data-output="2-5, 7-9, 11"
+    ><code>...
+    </code></pre>
     ```
 
 - [x] **JavaScript variable** for the **"first site visit check"** *introduced* and *explained* in the **[Source Code](https://glmvc.github.io/first-site-upgrade/code.html "first-site-upgrade Source Code site") (`/code.html`)** document:
 
     ```html
     <var>firstSiteVisit</var>
+    ```
+
+- [x] **Inline code phrases** *added* in the **[Source Code](https://glmvc.github.io/first-site-upgrade/code.html "first-site-upgrade Source Code site") (`/code.html`)** document:
+
+    ```html
+    <code>true</code> or <code>false</code>
     ```
 
 - [x] **User interaction features** like the **"Change user" button** *added* within the `<footer>`:
@@ -819,20 +841,22 @@ Best of all, there's *plenty more* to come! Take a look at the **"Future Feature
       name="contact-map"
       class="box-shadow"
       width="400"
-      height="300"
+      height="225"
       src="https://www.openstreetmap.org/export/embed.html?bbox=-116.8620014190674%2C37.62317153081475%2C-116.83492183685304%2C37.63501637743219&amp;layer=mapnik"
       title="Secret location on OpenStreetMap"
       loading="lazy"
     ></iframe>
     ```
 
-- [x] **Additional content** and **information about the site** *added* within the `<footer>` in a **details area** with a **summary caption**:
+- [x] **Additional content** and **information about the site** *added* within the `<footer>` in a **details area** with a **summary caption** and an inner **generic container** to *assist* with the **animated opening and closing** of the `<details>`:
 
     ```html
     <!-- || info (details) -->
     <details open>
       <summary class="centered">Info</summary>
-      ...
+      <div class="details-inner">
+        ...
+      </div>
     </details>
     ```
 
@@ -852,10 +876,10 @@ Best of all, there's *plenty more* to come! Take a look at the **"Future Feature
     <time id="js-last-upgraded" datetime="YYYY-MM-ddThh:mm">...</time>
     ```
 
-- [x] **Superscript** *added* for **exponents** within the `<table>` and **ordinal numbers** within the `<details>`:
+- [x] **Superscript** *added* for **exponents** within the `<table>` and **ordinal numbers** (numerals with lettered suffixes) within the `<details>`:
 
     ```html
-    <th scope="col">Density (kg/m<sup>3</sup>)</th>
+    Density (kg/m<sup>3</sup>)
     ```
 
     ```html
@@ -877,7 +901,7 @@ Best of all, there's *plenty more* to come! Take a look at the **"Future Feature
 - [x] **Text directionality** *overridden* to **right-to-left** to *display* the **backward spelling** of two words within the `<details>`:
 
     ```html
-    <bdo dir="rtl">Hello World</bdo>
+    <bdo dir="rtl">"Hello World"</bdo>
     ```
 
 - [x] **Deleted** and **inserted text** *used* to *correct* **misspellings** of two words within the `<details>`:
@@ -886,10 +910,10 @@ Best of all, there's *plenty more* to come! Take a look at the **"Future Feature
     <del>helo wrodl</del> <ins>Hello World</ins>
     ```
 
-- [x] **Line break opportunities** *used* to *introduce* **word break positions within text** for a **long example URL** within the `<details>`:
+- [x] **Line break opportunities** *used* to *introduce* **word break positions within text** for a **long (secret) URL** within the `<details>`:
 
     ```html
-    http://a<wbr />.super<wbr />.secret<wbr />.example<wbr />.info/located<wbr />/very<wbr />/deep<wbr />/within<wbr />/an<wbr />/extremely<wbr />/nested<wbr />/folder<wbr />/structure
+    https://glmvc<wbr />.github<wbr />.io/first-site-upgrade<wbr />/a<wbr />/secret<wbr />/located<wbr />/within<wbr />/an<wbr />/extremely<wbr />/nested<wbr />/folder<wbr />/structure/
     ```
 
 - [x] **Side comments** *added* as **small print** for the **tagline** and **"Last upgraded" information** within the `<details>`:
@@ -910,7 +934,7 @@ Best of all, there's *plenty more* to come! Take a look at the **"Future Feature
     <ruby>またね<rp>(</rp><rt>ma-ta-ne</rt><rp>)</rp></ruby>
     ```
 
-- [x] **Dialog** *added* as an **Easter egg** that *appears* on the **birthday** of the **site**:
+- [x] **Dialog** *added* as a **special** that *appears* on the **birthday** of the **site**:
 
     ```html
     <!--=====================================================-->
@@ -920,7 +944,7 @@ Best of all, there's *plenty more* to come! Take a look at the **"Future Feature
     </dialog>
     ```
 
-- [x] **Canvas** with a **displayed size** and **fallback text** *added* within the `<dialog>` for **confetti animations** using the **[Canvas Confetti library](https://www.kirilv.com/canvas-confetti/ "Canvas Confetti website")**:
+- [x] **Canvas** with a **displayed size** and **textual replacement** (alternative and fallback content) *added* within the `<dialog>` for **confetti animations** using the **[Canvas Confetti library](https://www.kirilv.com/canvas-confetti/ "Canvas Confetti website")**:
 
     ```html
     <canvas id="banner-confetti" width="762" height="518" aria-describedby="banner-confetti-description">
@@ -1163,7 +1187,7 @@ Best of all, there's *plenty more* to come! Take a look at the **"Future Feature
 
 ## <span class="emoji">&#125;&#041;&#59;</span> JS
 
-- [x] [jQuery library](https://jquery.com/ "jQuery website") *now in use* and most code in `main.js` rewritten using its syntax
+- [x] [jQuery JavaScript library](https://jquery.com/ "jQuery website") *now in use* and most code in `main.js` rewritten using its syntax
 
 - [x] [Prism syntax highlighter library](https://prismjs.com/ "Prism website") *now in use* for the created source code (`code.html`) and changelog (`changelog.html`) documents
 

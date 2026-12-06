@@ -1,15 +1,18 @@
+@charset "utf-8";
 /*========================================================*\
 |* @fonts.css
 |*  $author: glmvc
-|*  $license: mit
-|*  $code-style-guide: /CONTRIBUTING.md
+|*  $license: MIT
+|*  $code style guide: /CONTRIBUTING.md
+|*  $design system guidelines: based on @m2.material.io
 |*
-|* @table-of-contents
+|* @table of contents
 |*  || fonts
-|*    || source code pro (variable)
+|*    || source code pro (variable fonts)
 |*      @github.com/adobe-fonts/source-code-pro
 |*    || orbitron (latin)
 |*      @github.com/theleagueof/orbitron
+|*      @gwfh.mranftl.com/fonts/orbitron
 \*========================================================*/
 
 /*========================================================*\
@@ -17,38 +20,42 @@
 \*========================================================*/
 
 /*========================================================*\
-|| source code pro (variable) */
+|| source code pro (variable fonts) */
 
 /*
-|| source code variable - roman */
+|| source code vf - upright */
 
 @font-face {
-  font-family: "Source Code Variable";
+  font-family: "Source Code Pro";
   font-stretch: normal;
   font-style: normal;
   font-weight: 200 900;
   font-display: swap;
-  src: url("../fonts/source-code-pro/source-code-variable-roman.ttf.woff2") format("woff2-variations"),
-    url("../fonts/source-code-pro/source-code-variable-roman.ttf.woff") format("woff-variations"),
-    url("../fonts/source-code-pro/source-code-variable-roman.ttf") format("truetype-variations");
-  /* new future syntax for src property, but no browser support yet - july 2023
-  |* url("") format("") tech("variations") */
+  /* browser support for the new syntax of the `src` descriptor is currently insufficient (september 2025) */
+  src: url("../fonts/source-code-pro/source-code-vf-upright.ttf.woff2") format("woff2-variations"),
+    url("../fonts/source-code-pro/source-code-vf-upright.ttf.woff") format("woff-variations"),
+    url("../fonts/source-code-pro/source-code-vf-upright.ttf") format("truetype-variations");
+  src: url("../fonts/source-code-pro/source-code-vf-upright.ttf.woff2") format("woff2") tech(variations),
+    url("../fonts/source-code-pro/source-code-vf-upright.ttf.woff") format("woff") tech(variations),
+    url("../fonts/source-code-pro/source-code-vf-upright.ttf") format("truetype") tech(variations);
 }
 
 /*
-|| source code variable - italic */
+|| source code vf - italic */
 
 @font-face {
-  font-family: "Source Code Variable";
+  font-family: "Source Code Pro";
   font-stretch: normal;
   font-style: italic;
   font-weight: 200 900;
   font-display: swap;
-  src: url("../fonts/source-code-pro/source-code-variable-italic.ttf.woff2") format("woff2-variations"),
-    url("../fonts/source-code-pro/source-code-variable-italic.ttf.woff") format("woff-variations"),
-    url("../fonts/source-code-pro/source-code-variable-italic.ttf") format("truetype-variations");
-  /* new future syntax for src property, but no browser support yet - july 2023
-  |* url("") format("") tech("variations") */
+  /* browser support for the new syntax of the `src` descriptor is currently insufficient (september 2025) */
+  src: url("../fonts/source-code-pro/source-code-vf-italic.ttf.woff2") format("woff2-variations"),
+    url("../fonts/source-code-pro/source-code-vf-italic.ttf.woff") format("woff-variations"),
+    url("../fonts/source-code-pro/source-code-vf-italic.ttf") format("truetype-variations");
+  src: url("../fonts/source-code-pro/source-code-vf-italic.ttf.woff2") format("woff2") tech(variations),
+    url("../fonts/source-code-pro/source-code-vf-italic.ttf.woff") format("woff") tech(variations),
+    url("../fonts/source-code-pro/source-code-vf-italic.ttf") format("truetype") tech(variations);
 }
 
 /*========================================================*\
