@@ -6,18 +6,19 @@
     <!--========================================================
     |* @index.html
     |*  $author: glmvc
-    |*  $license: mit
-    |*  $code-style-guide: /CONTRIBUTING.md
+    |*  $license: MIT
+    |*  $code style guide: /CONTRIBUTING.md
     |*
     |* @css
+    |*  $internal stylesheet
     |*  $fonts.css
     |*  $normalize.css v8.0.1
     |*  $main.css
     |*  $noscript.css
     |*
     |* @scripts
-    |*  $jquery v3.6.4
-    |*  $imagemapresizer v1.0.10
+    |*  $jquery-3.6.4.min.js v3.6.4
+    |*  $imagemapresizer.min.js v1.0.10
     |*  $main.js
     |========================================================-->
     <!-- @title -->
@@ -57,6 +58,14 @@
     <meta property="og:audio" content="https://glmvc.github.io/first-site-upgrade/audios/cyberpunk.mp3" />
     <meta property="og:audio:type" content="audio/mpeg" />
     <meta property="og:audio:alt" content="A cyberpunk soundtrack" />
+    <!-- @linking -->
+    <link rel="icon" href="favicon-32x32.png" sizes="32x32" type="image/png" />
+    <link rel="icon" href="favicon-16x16.png" sizes="16x16" type="image/png" />
+    <link rel="icon" href="favicon.ico" sizes="any" />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="apple-touch-icon.png" sizes="180x180" />
+    <link rel="mask-icon" href="safari-pinned-tab.svg" color="#0fb55e" />
+    <link rel="manifest" href="site.webmanifest" />
     <!-- @css -->
     <!-- internal stylesheet (for demo purposes only) -->
     <style>
@@ -68,19 +77,11 @@
     <link rel="stylesheet" href="styles/fonts.css" />
     <link rel="stylesheet" href="styles/normalize.css" />
     <link rel="stylesheet" href="styles/main.css" />
-    <!-- @linking -->
-    <link rel="icon" href="favicon-32x32.png" sizes="32x32" type="image/png" />
-    <link rel="icon" href="favicon-16x16.png" sizes="16x16" type="image/png" />
-    <link rel="icon" href="favicon.ico" sizes="any" />
-    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
-    <link rel="apple-touch-icon" href="apple-touch-icon.png" sizes="180x180" />
-    <link rel="mask-icon" href="safari-pinned-tab.svg" color="#0fb55e" />
-    <link rel="manifest" href="site.webmanifest" />
+    <noscript><link rel="stylesheet" href="styles/noscript.css" /></noscript>
     <!-- @scripts -->
     <script src="scripts/jquery-3.6.4.min.js" defer></script>
-    <script src="scripts/imageMapResizer.min.js" defer></script>
+    <script src="scripts/imagemapresizer.min.js" defer></script>
     <script src="scripts/main.js" defer></script>
-    <noscript><link rel="stylesheet" href="styles/noscript.css" /></noscript>
   </head>
   <body class="js-preload" data-page="home">
     <!--=====================================================-->
@@ -88,7 +89,7 @@
     <!--=====================================================-->
     <div class="page-wrapper centered">
       <!--=====================================================-->
-      <!-- || skip links (a11y) -->
+      <!-- || skip links (accessibility) -->
       <div class="skip-links box-shadow">
         Skip to <a class="skip-link" href="#content-main">main content</a> or
         <a class="skip-link" href="#footer-main">main footer</a>.
@@ -257,7 +258,7 @@
         <section class="section-greeting" aria-label="Personalized welcome message">
           <h1><span class="heading-main">hello world!</span></h1>
           <!-- inline styling (for demo purposes only) -->
-          <h2 style="color: whitesmoke; color: var(--on-surface-color-main)">
+          <h2 style="color: whitesmoke; color: var(--color-surface-on-main)">
             Nice to meet you, <bdi class="hyphenation" data-name></bdi>
           </h2>
           <figure>
@@ -307,18 +308,16 @@
           <h3 id="hello-world-program-title">"Hello, World!" program</h3>
           <p>
             According to the
-            <cite
-              ><a
-                href="https://en.wikipedia.org/wiki/%22Hello,_World!%22_program"
-                title="'Hello, World!' program - Wikipedia entry"
-                target="_blank"
-                rel="external noopener noreferrer"
-                >Wikipedia article on the "Hello, World!" program</a
-              ></cite
+            <a
+              href="https://en.wikipedia.org/wiki/%22Hello,_World!%22_program"
+              title='"Hello, World!" program - Wikipedia entry'
+              target="_blank"
+              rel="external noopener noreferrer"
+              >Wikipedia article on the <cite>"Hello, World!" program</cite></a
             >.
           </p>
           <blockquote cite="https://en.wikipedia.org/wiki/%22Hello,_World!%22_program">
-            A <strong>"Hello, World!" program</strong> is generally a <mark>simple computer program</mark> which
+            A <strong>"Hello, World!" program</strong> is generally a <mark>simple computer program</mark> that
             <em>outputs</em> (or <em>displays</em>) to the screen (often the console) a <mark>message</mark> similar to
             <mark>"Hello, World!"</mark> while <em>ignoring</em> any user input.<br />
             A <mark>small piece of code</mark> in most general-purpose programming languages, this program is used to
@@ -329,8 +328,8 @@
             <mark>operator understands how to use it</mark>.
           </blockquote>
           <p>
-            Well, let's just say that this is my first "program", so I can get more familiar with web development and
-            see if everything works properly and as intended.
+            Well, let's just say that this is my <em>first</em> "program", so I can get more familiar with web
+            development and see if everything works properly and as intended.
           </p>
           <figure class="centered">
             <video
@@ -369,7 +368,7 @@
         </article>
         <!-- || web dev -->
         <section aria-labelledby="web-dev-title">
-          <h3 id="web-dev-title" class="hyphenation">Web development</h3>
+          <h3 id="web-dev-title" class="hyphenation">Web de&shy;vel&shy;op&shy;ment</h3>
           <div class="web-dev-wrapper">
             <p>
               The following description is a <em>very</em> <mark>simple example</mark> I came up with for beginners to
@@ -404,26 +403,27 @@
           </div>
           <h4>HTML is <em>not</em> a programming language</h4>
           <p>
+            According to Wikipedia,
             <q cite="https://en.wikipedia.org/wiki/HTML"
               ><abbr title="Hypertext Markup Language"><strong>HTML</strong></abbr> is the standard markup language for
-              documents designed to be displayed in a web browser.</q
+              documents designed to be displayed in a web browser.
+              <q>It is often assisted by technologies such as</q></q
             >
-            It can be assisted by technologies such as
           </p>
           <ul>
             <li>
-              a stylesheet language like
-              <abbr title="Cascading Style Sheets"><strong>CSS</strong></abbr>
+              a stylesheet language like <abbr title="Cascading Style Sheets"><strong>CSS</strong></abbr
+              >:
               <ul>
-                <li>also <em>not</em> a programming language</li>
-                <li>but <em>indispensable</em> for web development</li>
+                <li>also <em>not</em> a programming language,</li>
+                <li>but <em>indispensable</em> for web development;</li>
               </ul>
             </li>
             <li>
               and scripting languages such as <abbr title="JavaScript"><strong>JS</strong></abbr
-              >.
+              >:
               <ul>
-                <li>a programming language</li>
+                <li>a programming language.</li>
               </ul>
             </li>
           </ul>
@@ -819,7 +819,7 @@
             name="contact-map"
             class="box-shadow"
             width="400"
-            height="300"
+            height="225"
             src="https://www.openstreetmap.org/export/embed.html?bbox=-116.8620014190674%2C37.62317153081475%2C-116.83492183685304%2C37.63501637743219&amp;layer=mapnik"
             title="Secret location on OpenStreetMap"
             loading="lazy"
@@ -842,11 +842,11 @@
               <data value="caffeine">C<sub>8</sub>H<sub>10</sub>N<sub>4</sub>O<sub>2</sub></data
               >.
             </p>
-            <p>The two words "<bdo dir="rtl">Hello World</bdo>" are "Hello World" spelled backward.</p>
+            <p>The two words <bdo dir="rtl">"Hello World"</bdo> are "Hello World" spelled backward.</p>
             <p>In this paragraph, <del>helo wrodl</del> <ins>Hello World</ins> is corrected.</p>
             <p>Here, "<u class="incorrect-spelling">helo wrodl</u>" is spelled incorrectly.</p>
             <p>
-              http://a<wbr />.super<wbr />.secret<wbr />.example<wbr />.info/located<wbr />/very<wbr />/deep<wbr />/within<wbr />/an<wbr />/extremely<wbr />/nested<wbr />/folder<wbr />/structure
+              https://glmvc<wbr />.github<wbr />.io/first-site-upgrade<wbr />/a<wbr />/secret<wbr />/located<wbr />/within<wbr />/an<wbr />/extremely<wbr />/nested<wbr />/folder<wbr />/structure/
             </p>
             <p>
               <small
